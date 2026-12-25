@@ -23,3 +23,6 @@ export const readrefreshToken = (token) => {
     return jwt.verify(token, config.REFRESH_TOKEN_SECRET);
 }
 
+export const readAccessToken = (token) => {
+    return jwt.verify(token, config.ACCESS_TOKEN_SECRET);
+}

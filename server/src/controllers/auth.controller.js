@@ -151,3 +151,19 @@ export const refreshToken = async (req, res) => {
     }
 
 };
+
+export const getMe = async (req, res) => {
+
+    const {userId, role}= req.user;
+    const user = await userModel.findById(userId);
+
+    res.status(200).json({
+        message: 'User fetched successfully',
+        user: {
+            id: user._id,
+            email: user.email,
+            name: user.name,
+            role: user.role
+        }
+    });
+}
