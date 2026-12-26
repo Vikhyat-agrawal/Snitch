@@ -12,7 +12,7 @@ export const createProductValidator = [
         .isString().withMessage('Description must be a string').bail()
         .trim()
         .isLength({min: 10, max: 500}).withMessage('Description must be between 10 and 500 characters').bail(),
-    body('price')
+    body('price.amount')
         .exists().withMessage('Price is required').bail()
         .isFloat({min: 0}).withMessage('Price must be a positive number').bail(),
     body('price.currency')
