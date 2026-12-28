@@ -42,11 +42,21 @@ export const createProduct = async (req, res) => {
 }
 
 export const getProducts = async (req, res) => {
-    const product = await productModel.find({published: true}).populate('seller', 'name email');
+    const product = await productModel.find({published: true});
     res.status(200).json({
         message: 'Products fetched successfully',
         data: {
             product
+        }
+    });
+}
+
+export const listallProductsBySeller = async (req, res) => {
+    const products = await productModel.find();
+    res.status(200).json({
+        message: 'Products fetched successfully',
+        data: {
+            products
         }
     });
 }
