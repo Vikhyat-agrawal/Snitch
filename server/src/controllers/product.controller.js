@@ -42,11 +42,41 @@ export const createProduct = async (req, res) => {
 }
 
 export const getProducts = async (req, res) => {
-    const product = await productModel.find().populate('seller', 'name email');
+    const product = await productModel.find({published: true}).populate('seller', 'name email');
     res.status(200).json({
         message: 'Products fetched successfully',
         data: {
             product
         }
+    });
+}
+
+export const unlistProduct = async (req, res) => {
+    const productId = req.params.id;
+    const product = await productModel.findById(productId);
+
+    if (!product) {
+        return res.status(404).json({ message: 'Product not found' });
+    }
+
+    await productModel.findByIdAndUpdate(productId, { isListed: false });
+
+    return res.status(200).json({ 
+        message: 'Product unlisted successfully'
+    });
+}
+
+export const listProduct = async (req, res) => {
+    const productId = req.params.id;
+    const product = await productModel.findById(productId);
+
+    if (!product) {
+        return res.status(404).json({ message: 'Product not found' });
+    }
+
+    await productModel.findByIdAndUpdate(productId, { isListed: true });
+
+    return res.status(200).json({ 
+        message: 'Product listed successfully'
     });
 }

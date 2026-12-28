@@ -1,7 +1,7 @@
 import  {Router} from 'express';
-import { createProductValidator } from '../validator/product.validator.js';
-import { authenticate } from '../middlewares/auth.middleware.js';
-import { createProduct ,getProducts} from '../controllers/product.controller.js';
+import { createProductValidator , unlistProductValidator , listProductValidator} from '../validator/product.validator.js';
+import { authenticate , authenticateSeller} from '../middlewares/auth.middleware.js';
+import { createProduct ,getProducts ,unlistProduct, listProduct} from '../controllers/product.controller.js';
 import multer from 'multer';
 
 const upload = multer({ 
@@ -14,12 +14,8 @@ const upload = multer({
 
 const router = Router();
 
-router.post("/products", authenticate, (req,res,next) => {
-    if(req.user.role !== 'admin') {
-        return res.status(403).json({message: 'Forbidden: Only admin can create products'});
-    }
-    next();
-}, upload.single('images'),
+router.post("/products", authenticate, authenticateSeller,
+upload.single('images'),
 (req, res, next) => {
     req.body?.price && (req.body.price = JSON.parse(req.body.price));
     req.body.sizes && (req.body.sizes = JSON.parse(req.body.sizes));
@@ -27,5 +23,9 @@ router.post("/products", authenticate, (req,res,next) => {
 }, createProductValidator, createProduct);
 
 router.get("/", authenticate, getProducts);
+
+router.patch('/unlist/:id', authenticate, authenticateSeller, unlistProductValidator, unlistProduct);
+
+router.patch('/list/:id', authenticate, authenticateSeller, listProductValidator, listProduct);
 
 export default router;

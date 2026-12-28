@@ -1,4 +1,4 @@
-import {body, validationResult } from 'express-validator';
+import {body,param, validationResult } from 'express-validator';
 
 export const createProductValidator = [
     body('title')
@@ -38,4 +38,33 @@ export const createProductValidator = [
         }
         next();
     }
+]
+
+
+export const unlistProductValidator = [
+    param('id')
+        .exists().withMessage('Product ID is required').bail()
+        .isMongoId().withMessage('Product ID must be a valid MongoDB ObjectId'),
+    (req, res, next) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ errors: errors.array() });
+        }
+        next();
+    }
+
+]
+
+export const listProductValidator = [
+    param('id')
+        .exists().withMessage('Product ID is required').bail()
+        .isMongoId().withMessage('Product ID must be a valid MongoDB ObjectId'),
+    (req, res, next) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ errors: errors.array() });
+        }
+        next();
+    }
+
 ]
